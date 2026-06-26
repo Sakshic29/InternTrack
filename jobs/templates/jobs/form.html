@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold mb-6">{{ title }}</h1>
+
+  <div class="bg-white rounded-xl shadow p-6">
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% for field in form %}
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+        <div class="[&>input]:w-full [&>input]:border [&>input]:rounded-lg [&>input]:px-3 [&>input]:py-2
+                    [&>select]:w-full [&>select]:border [&>select]:rounded-lg [&>select]:px-3 [&>select]:py-2
+                    [&>textarea]:w-full [&>textarea]:border [&>textarea]:rounded-lg [&>textarea]:px-3 [&>textarea]:py-2
+                    focus-within:ring-2 focus-within:ring-blue-400">
+          {{ field }}
+        </div>
+        {% if field.errors %}
+          <p class="text-red-500 text-xs mt-1">{{ field.errors.as_text }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <div class="flex gap-3 mt-6">
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 font-medium">
+          Save Application
+        </button>
+        <a href="{% url 'list' %}" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
